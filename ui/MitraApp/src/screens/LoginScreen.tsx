@@ -12,7 +12,6 @@ const LoginScreen = () => {
       Alert.alert('Error', 'Please enter both email and password.');
     }
   };
-
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Welcome to Mitra</Text>
