@@ -134,3 +134,29 @@ sonar-project.properties
 reports/
 
 *.smi
+
+# --- Android / React Native specific ---
+android/.gradle/
+android/app/build/
+android/build/
+android/.cxx/
+*.iml
+.gradle/
+local.properties
+captures/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# iOS (if applicable)
+ios/Pods/
+ios/build/
+
+# Node / JS
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+yarn.lock
+package-lock.json
