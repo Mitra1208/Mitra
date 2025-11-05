@@ -1,0 +1,42 @@
+{
+  "buildFiles": [
+    "/home/jejjaylasaikumar/Mitra/node_modules/react-native/ReactAndroid/cmake-utils/default-app-setup/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/jejjaylasaikumar/Android/Sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/home/jejjaylasaikumar/Mitra/android/app/.cxx/Debug/2ffc4j6h/arm64-v8a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/jejjaylasaikumar/Android/Sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/home/jejjaylasaikumar/Mitra/android/app/.cxx/Debug/2ffc4j6h/arm64-v8a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "appmodules::@6890427a1f51a3e7e1df": {
+      "toolchain": "toolchain",
+      "abi": "arm64-v8a",
+      "artifactName": "appmodules",
+      "output": "/home/jejjaylasaikumar/Mitra/android/app/build/intermediates/cxx/Debug/2ffc4j6h/obj/arm64-v8a/libappmodules.so",
+      "runtimeFiles": [
+        "/home/jejjaylasaikumar/.gradle/caches/9.0.0/transforms/5fa135f9220cf0ae1e3ee40cd371125b/transformed/fbjni-0.7.0/prefab/modules/fbjni/libs/android.arm64-v8a/libfbjni.so",
+        "/home/jejjaylasaikumar/.gradle/caches/9.0.0/transforms/1e84847373c8b60ddb3f088099977c2a/transformed/react-android-0.82.1-debug/prefab/modules/jsi/libs/android.arm64-v8a/libjsi.so",
+        "/home/jejjaylasaikumar/.gradle/caches/9.0.0/transforms/1e84847373c8b60ddb3f088099977c2a/transformed/react-android-0.82.1-debug/prefab/modules/reactnative/libs/android.arm64-v8a/libreactnative.so"
+      ]
+    }
+  },
+  "toolchains": {
+    "toolchain": {
+      "cCompilerExecutable": "/home/jejjaylasaikumar/Android/Sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/linux-x86_64/bin/clang.lld",
+      "cppCompilerExecutable": "/home/jejjaylasaikumar/Android/Sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++.lld"
+    }
+  },
+  "cFileExtensions": [],
+  "cppFileExtensions": [
+    "cpp"
+  ]
+}

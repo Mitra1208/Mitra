@@ -1,0 +1,89 @@
+trigger:
+  branches:
+    include:
+      - prod
+      - dev
+      - uat
+      - fix/*
+  tags:
+    include:
+      - v*
+pr:
+  drafts: false
+  branches:
+    include:
+      - dev
+      - prod
+      - uat
+      - feature/*
+      - fix/*
+resources:
+  repositories:
+    - repository: templates
+      type: github
+      name:
+      ref: main
+      endpoint: 
+pool:
+  vmImage: ubuntu-latest
+variables:
+  DEFAULT_PYTHON: "3.12"
+stages:
+  - stage: CodeQuality
+    displayName: Code Quality Checks
+    jobs:
+      - job: Ruff
+        displayName: Ruff
+        steps:
+          - template: code_quality/ruff.yaml@templates
+            parameters:
+              SOURCE_FOLDER: "."
+              PYTHON_VERSION: ${{ variables.DEFAULT_PYTHON }}
+              RUFF_ARGS: "--exclude infrastructure"
+      - job: Yamllint
+        displayName: YAML Lint
+        steps:
+          - template: code_quality/yamlfmt.yaml@templates
+            parameters:
+              SOURCE_FOLDER: "."
+      - job: PrettierCheck
+        displayName: Prettier JSON Check
+        steps:
+          - template: code_quality/prettier.yaml@templates
+            parameters:
+              FILE_PATTERN: "**/*.json"
+      - job: YmlORYaml
+        displayName: Disallow .yml Files
+        steps:
+          - template: code_quality/yml_check.yaml@templates
+  - stage: SonarQube
+    displayName: SonarQube Analysis
+    dependsOn: CodeQuality
+    jobs:
+      - job: Sonar
+        displayName: Run SonarQube on Python 3.12
+        variables:
+          pythonVersion: ${{ variables.DEFAULT_PYTHON }}
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: $(pythonVersion)
+            displayName: Use Python $(pythonVersion)
+          - script: |
+              python -m pip install --upgrade pip
+              pip install pytest pytest-cov pandas requests coverage PyGithub httpx pytest-asyncio prefect
+            displayName: Install dependencies
+          - script: |
+              coverage run -m --parallel-mode pytest tests
+            displayName: Run tests with coverage
+          - template: tests/coverage_report.yaml@templates
+            parameters:
+              sonarqubePythonVersion: '3.12'
+              coverageType: 'xml'
+              flags: '-i'
+          - template: code_quality/sonarqube.yaml@templates
+            parameters:
+              sonarQube: ""
+              cliProjectKey: ""
+              sonarqubePythonVersion: ${{ variables.DEFAULT_PYTHON }}
+              sonarSources: "."

@@ -1,0 +1,5 @@
+# ninja log v5
+0	6	0	/home/jejjaylasaikumar/Mitra/android/app/.cxx/Debug/2ffc4j6h/armeabi-v7a/CMakeFiles/cmake.verify_globs	425fd72e3dca10e9
+0	4171	1762247151586180679	CMakeFiles/appmodules.dir/home/jejjaylasaikumar/Mitra/android/app/build/generated/autolinking/src/main/jni/autolinking.cpp.o	4c2b5802c33631ea
+1	4611	1762247152058416678	CMakeFiles/appmodules.dir/OnLoad.cpp.o	e6b20f33a9d61fc1
+4613	4700	1762247152156465677	/home/jejjaylasaikumar/Mitra/android/app/build/intermediates/cxx/Debug/2ffc4j6h/obj/armeabi-v7a/libappmodules.so	40b4319d0daede8
